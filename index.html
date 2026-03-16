@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Yonke Singerr — Haute Joaillerie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+Infant:ital,wght@0,300;1,300&family=Didact+Gothic&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#08070A;
+  --ink2:#0f0e14;
+  --bone:#EDE8DC;
+  --bone2:#F5F2EC;
+  --gold:#C4A35A;
+  --gold2:#E8C97A;
+  --dim:rgba(237,232,220,.45);
+  --serif:'Cormorant Garamond',serif;
+  --infant:'Cormorant Infant',serif;
+  --sans:'Didact Gothic',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);overflow-x:hidden;cursor:none}
+img{display:block;width:100%;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ── CURSOR ── */
+#C{position:fixed;z-index:99999;pointer-events:none;top:0;left:0}
+#Cd{width:7px;height:7px;background:var(--bone2);border-radius:50%;position:absolute;transform:translate(-50%,-50%);transition:width .18s,height .18s,background .2s}
+#Cr{width:34px;height:34px;border:1px solid rgba(196,163,90,.6);border-radius:50%;position:absolute;transform:translate(-50%,-50%);transition:opacity .3s}
+body.H #Cd{width:44px;height:44px;background:rgba(196,163,90,.15)}
+body.H #Cr{opacity:0}
+
+/* ── PRELOADER ── */
+#PL{position:fixed;inset:0;z-index:10000;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;transition:opacity .9s,visibility .9s}
+#PL.out{opacity:0;visibility:hidden}
+.pl-name{font-family:var(--infant);font-size:26px;font-weight:300;letter-spacing:.5em;text-transform:uppercase;color:var(--bone);opacity:0;animation:up .6s .1s forwards}
+.pl-bar{width:180px;height:1px;background:rgba(196,163,90,.18);overflow:hidden}
+.pl-prog{height:100%;width:0;background:var(--gold);animation:prog 2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes prog{to{width:100%}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── NAV ── */
+#NAV{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:78px;
+  transition:background .5s,height .4s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+#NAV.dark{background:rgba(8,7,10,.94);backdrop-filter:blur(18px);height:64px;border-color:rgba(196,163,90,.1)}
+.n-logo{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:.36em;text-transform:uppercase;color:var(--bone);transition:color .3s}
+.n-logo:hover{color:var(--gold)}
+.n-links{display:flex;gap:42px;list-style:none}
+.n-links a{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(237,232,220,.5);transition:color .25s;position:relative}
+.n-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.n-links a:hover{color:var(--bone)}
+.n-links a:hover::after{width:100%}
+.n-r{display:flex;align-items:center;gap:28px}
+.n-r a{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,232,220,.4);transition:color .25s}
+.n-r a:hover{color:var(--bone)}
+.n-bag{border:1px solid rgba(196,163,90,.35);padding:8px 22px;color:var(--gold)!important;transition:background .25s,color .25s!important}
+.n-bag:hover{background:var(--gold);color:var(--ink)!important}
+
+/* ── HERO ── */
+#hero{
+  position:relative;height:100vh;min-height:700px;
+  overflow:hidden;
+  background:#0c0b10;
+}
+.hero-img{
+  position:absolute;inset:0;
+  background-image:url('https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1280&dpr=1');
+  background-size:cover;background-position:center 40%;
+  transform:scale(1.05);
+  animation:KenBurns 18s ease forwards;
+  filter:brightness(.35);
+}
+@keyframes KenBurns{0%{transform:scale(1.05)}100%{transform:scale(1) translate(-1%,.5%)}}
+.hero-vig{position:absolute;inset:0;background:radial-gradient(ellipse 90% 90% at 50% 50%,transparent 30%,rgba(8,7,10,.75) 100%)}
+.hero-grad{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(to top,var(--ink),transparent)}
+.grain{position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='.055'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.hero-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding-top:50px;
+}
+.h-tag{font-size:9px;letter-spacing:.52em;text-transform:uppercase;color:var(--gold);margin-bottom:30px;opacity:0;animation:up .7s .4s forwards}
+.h-t1{font-family:var(--infant);font-size:clamp(68px,9.5vw,148px);font-weight:300;line-height:.86;letter-spacing:-.02em;color:var(--bone2);opacity:0;animation:up .9s .6s forwards}
+.h-t1 em{font-style:italic;color:var(--gold2)}
+.h-t2{font-family:var(--infant);font-style:italic;font-size:clamp(18px,2.4vw,32px);font-weight:300;color:rgba(237,232,220,.3);letter-spacing:.1em;margin:14px 0 52px;opacity:0;animation:up .8s .8s forwards}
+.h-line{width:1px;height:56px;background:rgba(196,163,90,.3);margin:0 auto 38px;opacity:0;animation:up .6s 1s forwards}
+.h-btns{display:flex;gap:22px;align-items:center;opacity:0;animation:up .7s 1.15s forwards}
+.btn-g{
+  display:inline-block;padding:15px 50px;
+  background:var(--gold);color:var(--ink);
+  font-size:9px;letter-spacing:.32em;text-transform:uppercase;
+  transition:background .25s,transform .2s;
+}
+.btn-g:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-t{
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(237,232,220,.45);display:flex;align-items:center;gap:14px;
+  transition:color .25s;
+}
+.btn-t span{display:block;width:30px;height:1px;background:currentColor;transition:width .3s}
+.btn-t:hover{color:var(--bone)}
+.btn-t:hover span{width:50px}
+.h-scroll{
+  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;animation:up .6s 1.5s forwards;
+}
+.h-scroll p{font-size:8px;letter-spacing:.44em;text-transform:uppercase;color:rgba(237,232,220,.25)}
+.h-bar{width:1px;height:50px;background:rgba(196,163,90,.12);overflow:hidden}
+.h-bar::after{content:'';display:block;width:100%;height:55%;background:var(--gold);animation:bar 2.2s 1.8s infinite ease-in}
+@keyframes bar{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}  }
+
+/* ── TICKER ── */
+.ticker{background:var(--gold);overflow:hidden;padding:13px 0}
+.t-inner{display:flex;animation:tick 32s linear infinite;white-space:nowrap}
+.t-inner s{font-size:8.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--ink);padding:0 48px;text-decoration:none;font-style:normal}
+.t-inner b{color:rgba(8,7,10,.3);padding:0 4px;font-weight:300}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ── SECTION TOKENS ── */
+.s-label{font-size:8.5px;letter-spacing:.46em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block}
+.s-h{font-family:var(--infant);font-size:clamp(44px,5vw,78px);font-weight:300;line-height:.95;color:var(--bone);letter-spacing:-.015em}
+.s-h em{font-style:italic;color:var(--gold2)}
+.s-p{font-size:12px;line-height:2.1;color:var(--dim);letter-spacing:.04em}
+
+/* ── BRAND ── */
+#brand{
+  padding:160px 8vw;
+  display:grid;grid-template-columns:1fr 1fr;gap:12vw;
+  align-items:center;background:var(--ink);
+}
+.brand-q{
+  font-family:var(--infant);font-size:clamp(30px,3.2vw,50px);font-weight:300;
+  line-height:1.22;color:var(--bone);border-left:1px solid rgba(196,163,90,.22);
+  padding-left:40px;letter-spacing:.01em;
+}
+.brand-q em{font-style:italic;color:var(--gold2)}
+.brand-body .s-p{max-width:360px;margin-bottom:38px}
+.b-nums{display:flex;gap:44px;margin-top:42px;padding-top:36px;border-top:1px solid rgba(196,163,90,.1)}
+.b-num strong{display:block;font-family:var(--infant);font-size:44px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:4px}
+.b-num span{font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:rgba(237,232,220,.28)}
+
+/* ── PRODUCTS ── */
+#shop{padding:0 0 150px;background:var(--ink)}
+.shop-head{padding:110px 8vw 68px;display:flex;justify-content:space-between;align-items:flex-end}
+.v-link{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:rgba(237,232,220,.3);display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(237,232,220,.1);padding-bottom:2px;transition:color .25s,border-color .25s}
+.v-link:hover{color:var(--gold);border-color:rgba(196,163,90,.4)}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:570px 420px;gap:3px;padding:0 3px}
+.b1{grid-column:1/5;grid-row:1/2}
+.b2{grid-column:5/8;grid-row:1/2}
+.b3{grid-column:8/13;grid-row:1/3}
+.b4{grid-column:1/4;grid-row:2/3}
+.b5{grid-column:4/8;grid-row:2/3}
+
+.pc{position:relative;overflow:hidden;cursor:none}
+/* CSS fallback backgrounds per card */
+.pc.c1{background:linear-gradient(145deg,#1a1520 0%,#2a1f30 100%)}
+.pc.c2{background:linear-gradient(145deg,#0e1820 0%,#1a2a20 100%)}
+.pc.c3{background:linear-gradient(145deg,#1a1010 0%,#2a1a10 100%)}
+.pc.c4{background:linear-gradient(145deg,#0a1015 0%,#152030 100%)}
+.pc.c5{background:linear-gradient(145deg,#151020 0%,#201520 100%)}
+
+.pc img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.68);
+  transition:transform .9s cubic-bezier(.4,0,.2,1),filter .6s;
+  position:absolute;inset:0;
+}
+.pc:hover img{transform:scale(1.07);filter:brightness(.45)}
+.pc-layer{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,7,10,.92) 0%,rgba(8,7,10,.1) 45%,transparent 70%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:30px 26px;
+}
+.pc-bdg{
+  position:absolute;top:20px;left:20px;
+  font-size:8px;letter-spacing:.22em;text-transform:uppercase;
+  padding:5px 13px;
+}
+.bdg-n{background:rgba(110,170,140,.9);color:#0a0a08}
+.bdg-b{background:rgba(196,163,90,.9);color:#0a0a08}
+.bdg-l{background:rgba(200,100,85,.9);color:var(--bone)}
+.bdg-e{background:rgba(8,7,10,.85);color:var(--gold);border:1px solid rgba(196,163,90,.3)}
+.pc-heart{position:absolute;top:20px;right:20px;background:none;border:none;color:rgba(237,232,220,.3);cursor:none;font-size:20px;transition:color .25s,transform .25s}
+.pc-heart:hover,.pc-heart.on{color:#e07a5f;transform:scale(1.2)}
+.pc-info{transform:translateY(10px);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.pc:hover .pc-info{transform:none}
+.pc-col{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.pc-col::before{content:'';display:block;width:18px;height:1px;background:var(--gold);opacity:.7}
+.pc-name{font-family:var(--infant);font-size:21px;font-weight:300;color:var(--bone2);line-height:1.1;margin-bottom:7px}
+.pc-mat{font-size:9px;color:rgba(237,232,220,.32);letter-spacing:.1em;margin-bottom:14px}
+.pc-row{display:flex;justify-content:space-between;align-items:center}
+.pc-price{font-family:var(--infant);font-size:20px;font-weight:300;color:var(--gold)}
+.pc-btn{
+  font-size:8px;letter-spacing:.22em;text-transform:uppercase;
+  border:1px solid rgba(196,163,90,.4);color:var(--gold);background:none;
+  padding:9px 16px;cursor:none;
+  opacity:0;transform:translateY(5px);
+  transition:opacity .3s,transform .3s,background .25s,color .25s;
+}
+.pc:hover .pc-btn{opacity:1;transform:none}
+.pc-btn:hover{background:var(--gold);color:var(--ink)}
+
+/* ── SPREAD ── */
+#spread{
+  position:relative;height:90vh;overflow:hidden;
+  background:url('https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=1920') center 20%/cover no-repeat;
+  background-color:#12101a;
+}
+.spread-filter{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,7,10,.78) 0%,rgba(8,7,10,.2) 60%,transparent 100%)}
+.spread-inner{position:absolute;inset:0;display:flex;align-items:flex-end;padding:9vw 9vw 10vw}
+.spread-copy{max-width:560px}
+.spread-copy .s-h{font-size:clamp(52px,7vw,104px);line-height:.9;margin:18px 0 24px}
+.spread-copy .s-p{max-width:380px;margin-bottom:44px}
+.spread-aside{position:absolute;right:9vw;top:50%;transform:translateY(-50%);text-align:right}
+.spread-aside strong{display:block;font-family:var(--infant);font-size:clamp(26px,3.5vw,54px);font-weight:300;color:var(--gold2);line-height:1}
+.spread-aside span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(237,232,220,.3);margin-top:8px;display:block}
+
+/* ── ROW SHOP ── */
+#boutique{padding:130px 0 130px 8vw;background:#07060c}
+.boutique-head{display:flex;justify-content:space-between;align-items:flex-end;padding-right:8vw;margin-bottom:54px}
+.rs{display:flex;gap:20px;overflow-x:auto;padding-right:8vw;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none}
+.rs::-webkit-scrollbar{display:none}
+.rs-card{flex:0 0 268px;scroll-snap-align:start;cursor:none}
+.rs-img{
+  width:100%;aspect-ratio:2/3;object-fit:cover;
+  margin-bottom:18px;filter:brightness(.75);
+  transition:filter .4s,transform .6s;
+  background:linear-gradient(145deg,#15131c,#1e1a25);
+}
+.rs-card:hover .rs-img{filter:brightness(.9);transform:scale(1.015)}
+.rs-sub{font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.rs-name{font-family:var(--infant);font-size:19px;font-weight:300;color:var(--bone);margin-bottom:5px}
+.rs-price{font-family:var(--infant);font-size:16px;color:rgba(237,232,220,.4)}
+
+/* ── BESPOKE ── */
+#bespoke{
+  display:grid;grid-template-columns:1fr 1fr;min-height:720px;
+  background:#07060c;
+}
+.bsp-photo{
+  overflow:hidden;position:relative;
+  background:url('https://images.pexels.com/photos/3266700/pexels-photo-3266700.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover no-repeat;
+  background-color:#12101a;
+  filter:brightness(.6);
+  transition:filter .8s;
+}
+#bespoke:hover .bsp-photo{filter:brightness(.72)}
+.bsp-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,#07060c)}
+.bsp-copy{
+  background:#07060c;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:100px 88px;
+}
+.bsp-copy .s-h{margin-bottom:22px}
+.bsp-copy .s-p{max-width:370px;margin-bottom:46px}
+.bsp-steps{margin-bottom:50px}
+.bsp-step{
+  display:grid;grid-template-columns:42px 1fr;gap:16px;
+  padding:20px 0;border-bottom:1px solid rgba(196,163,90,.08);
+  align-items:start;
+}
+.bsp-step:first-child{border-top:1px solid rgba(196,163,90,.08)}
+.bsp-num{font-family:var(--infant);font-style:italic;font-size:13px;color:rgba(196,163,90,.4);padding-top:2px}
+.bsp-t strong{display:block;font-family:var(--infant);font-size:17px;font-weight:300;color:var(--bone);margin-bottom:4px}
+.bsp-t p{font-size:11px;color:rgba(237,232,220,.33);letter-spacing:.04em;line-height:1.75}
+.btn-b{display:inline-block;padding:14px 44px;border:1px solid rgba(237,232,220,.25);color:var(--bone);font-size:9px;letter-spacing:.3em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.btn-b:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+
+/* ── LOOKBOOK ── */
+#look{background:var(--ink);padding-bottom:0}
+.look-head{padding:120px 8vw 58px;display:flex;justify-content:space-between;align-items:flex-end}
+.look-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:510px 330px;gap:3px;padding:0 3px 0}
+.lg1{grid-column:1/6;grid-row:1/2}
+.lg2{grid-column:6/9;grid-row:1/2}
+.lg3{grid-column:9/13;grid-row:1/3}
+.lg4{grid-column:1/3;grid-row:2/3}
+.lg5{grid-column:3/6;grid-row:2/3}
+.lg6{grid-column:6/9;grid-row:2/3}
+.lg{overflow:hidden;position:relative;cursor:none}
+/* individual fallback colours */
+.lg1{background:linear-gradient(135deg,#16121e,#22182a)}
+.lg2{background:linear-gradient(135deg,#0e1820,#1a2820)}
+.lg3{background:linear-gradient(135deg,#1a1018,#281520)}
+.lg4{background:linear-gradient(135deg,#0c1015,#15202a)}
+.lg5{background:linear-gradient(135deg,#151220,#201a10)}
+.lg6{background:linear-gradient(135deg,#1a1015,#12101a)}
+.lg img{width:100%;height:100%;object-fit:cover;filter:brightness(.68);transition:transform .8s ease,filter .5s}
+.lg:hover img{transform:scale(1.05);filter:brightness(.86)}
+.lg-cap{position:absolute;bottom:18px;left:20px;font-family:var(--infant);font-style:italic;font-size:15px;font-weight:300;color:rgba(237,232,220,.6);letter-spacing:.06em;pointer-events:none}
+
+/* ── JOURNAL ── */
+#journal{padding:140px 8vw;background:#07060c}
+.j-head{margin-bottom:70px}
+.j-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px}
+.j-img{
+  width:100%;aspect-ratio:3/2;object-fit:cover;
+  margin-bottom:24px;filter:brightness(.76);transition:filter .4s;
+  background:linear-gradient(145deg,#15131c,#1e1a25);
+}
+.j-card:hover .j-img{filter:brightness(.9)}
+.j-cat{font-size:8px;letter-spacing:.36em;text-transform:uppercase;color:#e07a5f;margin-bottom:10px}
+.j-title{font-family:var(--infant);font-size:21px;font-weight:300;color:var(--bone);line-height:1.22;margin-bottom:11px}
+.j-txt{font-size:11px;line-height:1.95;color:rgba(237,232,220,.32);margin-bottom:18px}
+.j-read{font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(237,232,220,.28);display:flex;align-items:center;gap:11px;transition:color .25s}
+.j-read::after{content:'→';font-size:13px;transition:transform .25s}
+.j-read:hover{color:var(--gold)}
+.j-read:hover::after{transform:translateX(4px)}
+
+/* ── NL ── */
+#nl{
+  position:relative;overflow:hidden;
+  padding:155px 8vw;background:var(--ink);text-align:center;
+}
+#nl::before{content:'';position:absolute;inset:0;
+  background:url('https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover no-repeat;
+  opacity:.05;filter:grayscale(1);
+}
+#nl::after{content:'';position:absolute;top:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,#07060c,transparent)}
+.nl-in{position:relative;z-index:1}
+.nl-h{font-family:var(--infant);font-size:clamp(52px,6.5vw,90px);font-weight:300;line-height:.93;color:var(--bone);margin:20px 0 18px}
+.nl-h em{font-style:italic;color:var(--gold2)}
+.nl-p{font-size:12px;line-height:2;color:rgba(237,232,220,.36);max-width:390px;margin:0 auto 52px;letter-spacing:.04em}
+.nl-f{display:flex;max-width:420px;margin:0 auto}
+.nl-f input{flex:1;padding:15px 20px;background:rgba(237,232,220,.06);border:1px solid rgba(196,163,90,.2);border-right:none;font-size:11px;letter-spacing:.08em;color:var(--bone);outline:none;transition:background .2s,border-color .2s}
+.nl-f input::placeholder{color:rgba(237,232,220,.22)}
+.nl-f input:focus{background:rgba(237,232,220,.1);border-color:rgba(196,163,90,.5)}
+.nl-f button{padding:15px 28px;background:var(--gold);color:var(--ink);border:none;font-size:9px;letter-spacing:.28em;text-transform:uppercase;cursor:none;transition:background .25s;white-space:nowrap}
+.nl-f button:hover{background:var(--gold2)}
+
+/* ── FOOTER ── */
+footer{background:#050408;padding:76px 8vw 34px;border-top:1px solid rgba(196,163,90,.07)}
+.ft-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:52px;padding-bottom:52px;border-bottom:1px solid rgba(196,163,90,.07);margin-bottom:30px}
+.ft-logo{display:block;font-family:var(--serif);font-size:17px;font-weight:400;letter-spacing:.36em;text-transform:uppercase;color:var(--bone);margin-bottom:4px}
+.ft-est{font-size:7.5px;letter-spacing:.48em;text-transform:uppercase;color:rgba(237,232,220,.18);display:block;margin-bottom:20px}
+.ft-p{font-size:11px;line-height:1.9;color:rgba(237,232,220,.24);max-width:240px;letter-spacing:.04em;margin-bottom:26px}
+.ft-soc{display:flex;gap:8px}
+.ft-soc a{width:32px;height:32px;border:1px solid rgba(196,163,90,.12);display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(237,232,220,.22);transition:border-color .25s,color .25s}
+.ft-soc a:hover{border-color:var(--gold);color:var(--gold)}
+.ft-col h5{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:rgba(237,232,220,.38);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(196,163,90,.07)}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:11px}
+.ft-col a{font-size:11px;color:rgba(237,232,220,.2);letter-spacing:.05em;transition:color .2s}
+.ft-col a:hover{color:var(--gold)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center}
+.ft-copy{font-size:9.5px;color:rgba(237,232,220,.13);letter-spacing:.1em}
+.ft-leg{display:flex;gap:22px}
+.ft-leg a{font-size:9.5px;color:rgba(237,232,220,.13);transition:color .2s;letter-spacing:.08em}
+.ft-leg a:hover{color:rgba(237,232,220,.45)}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="PL">
+  <p class="pl-name">Yonke Singerr</p>
+  <div class="pl-bar"><div class="pl-prog"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="C"><div id="Cd"></div><div id="Cr"></div></div>
+
+<!-- NAV -->
+<nav id="NAV">
+  <a href="#" class="n-logo">Yonke Singerr</a>
+  <ul class="n-links">
+    <li><a href="#shop">Collections</a></li>
+    <li><a href="#">Haute Joaillerie</a></li>
+    <li><a href="#bespoke">Bespoke</a></li>
+    <li><a href="#look">Lookbook</a></li>
+    <li><a href="#journal">Maison</a></li>
+  </ul>
+  <div class="n-r">
+    <a href="#">Search</a>
+    <a href="#">Account</a>
+    <a href="#" class="n-bag">Bag (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="hero-vig"></div>
+  <div class="hero-grad"></div>
+  <div class="grain"></div>
+  <div class="hero-inner">
+    <p class="h-tag">Haute Joaillerie · Éclat Collection 2025</p>
+    <h1 class="h-t1">Where light<br><em>becomes</em><br>legend.</h1>
+    <p class="h-t2">Jewellery as inheritance. As identity. As art.</p>
+    <div class="h-line"></div>
+    <div class="h-btns">
+      <a href="#shop" class="btn-g">Discover the Collection</a>
+      <a href="#bespoke" class="btn-t"><span></span>Commission a Piece</a>
+    </div>
+  </div>
+  <div class="h-scroll">
+    <div class="h-bar"></div>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-inner">
+    <s>Haute Joaillerie</s><b>·</b>
+    <s>Ethically Sourced Gemstones</s><b>·</b>
+    <s>18k &amp; 22k Gold</s><b>·</b>
+    <s>Bespoke Commissions Open</s><b>·</b>
+    <s>Conflict-Free Diamonds</s><b>·</b>
+    <s>Lifetime Guarantee</s><b>·</b>
+    <s>Lagos · Paris · London · Dubai</s><b>·</b>
+    <s>Haute Joaillerie</s><b>·</b>
+    <s>Ethically Sourced Gemstones</s><b>·</b>
+    <s>18k &amp; 22k Gold</s><b>·</b>
+    <s>Bespoke Commissions Open</s><b>·</b>
+    <s>Conflict-Free Diamonds</s><b>·</b>
+    <s>Lifetime Guarantee</s><b>·</b>
+    <s>Lagos · Paris · London · Dubai</s><b>·</b>
+  </div>
+</div>
+
+<!-- BRAND -->
+<section id="brand">
+  <blockquote class="brand-q">
+    "Every piece begins as a<br><em>quiet conversation</em><br>between light and form."
+  </blockquote>
+  <div class="brand-body">
+    <span class="s-label">The Maison</span>
+    <p class="s-p" style="max-width:360px;margin-bottom:38px">Founded on the belief that jewellery is the most intimate form of art, Yonke Singerr has spent two decades perfecting a language of precious metals and rare stones. Our Lagos atelier works with goldsmiths whose mastery spans generations — creating pieces not for seasons, but for lifetimes.</p>
+    <a href="#" class="btn-g" style="display:inline-block">Our Story</a>
+    <div class="b-nums">
+      <div class="b-num"><strong>24</strong><span>Years of Craft</span></div>
+      <div class="b-num"><strong>1,200+</strong><span>Pieces Created</span></div>
+      <div class="b-num"><strong>100%</strong><span>Conflict-Free</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP / PRODUCTS -->
+<section id="shop">
+  <div class="shop-head">
+    <div>
+      <span class="s-label">New Arrivals</span>
+      <h2 class="s-h">The <em>Éclat</em> Series</h2>
+    </div>
+    <a href="#" class="v-link">View All Pieces</a>
+  </div>
+  <div class="bento">
+
+    <div class="pc c1 b1">
+      <img id="p1" alt="Diamond Ring"/>
+      <span class="pc-bdg bdg-n">New Arrival</span>
+      <button class="pc-heart">♡</button>
+      <div class="pc-layer">
+        <div class="pc-info">
+          <p class="pc-col">Éclat Series</p>
+          <p class="pc-name">Soleil Éternel Solitaire</p>
+          <p class="pc-mat">Platinum · 3.2ct D-Flawless Diamond · GIA Certified</p>
+          <div class="pc-row">
+            <p class="pc-price">₦ 6,400,000</p>
+            <button class="pc-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc c2 b2">
+      <img id="p2" alt="Pearl Necklace"/>
+      <span class="pc-bdg bdg-b">Bestseller</span>
+      <button class="pc-heart">♡</button>
+      <div class="pc-layer">
+        <div class="pc-info">
+          <p class="pc-col">Lumière Series</p>
+          <p class="pc-name">Perle Royale Choker</p>
+          <p class="pc-mat">22k Gold · South Sea Pearls</p>
+          <div class="pc-row">
+            <p class="pc-price">₦ 1,450,000</p>
+            <button class="pc-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc c3 b3">
+      <img id="p3" alt="Gold Necklace"/>
+      <span class="pc-bdg bdg-e">Exclusive</span>
+      <button class="pc-heart">♡</button>
+      <div class="pc-layer">
+        <div class="pc-info">
+          <p class="pc-col">Éclat Series</p>
+          <p class="pc-name">Lumière Cascade Necklace</p>
+          <p class="pc-mat">18k Yellow Gold · Paraíba Tourmaline</p>
+          <div class="pc-row">
+            <p class="pc-price">₦ 2,850,000</p>
+            <button class="pc-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc c4 b4">
+      <img id="p4" alt="Gold Bracelet"/>
+      <span class="pc-bdg bdg-l">Limited</span>
+      <button class="pc-heart">♡</button>
+      <div class="pc-layer">
+        <div class="pc-info">
+          <p class="pc-col">Nocturne Series</p>
+          <p class="pc-name">Minuit Cuff</p>
+          <p class="pc-mat">18k Gold · Black Diamonds</p>
+          <div class="pc-row">
+            <p class="pc-price">₦ 980,000</p>
+            <button class="pc-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc c5 b5">
+      <img id="p5" alt="Drop Earrings"/>
+      <span class="pc-bdg bdg-n">New Arrival</span>
+      <button class="pc-heart">♡</button>
+      <div class="pc-layer">
+        <div class="pc-info">
+          <p class="pc-col">Éclat Series</p>
+          <p class="pc-name">Soir d'Été Drop Earrings</p>
+          <p class="pc-mat">18k Rose Gold · Colombian Emerald</p>
+          <div class="pc-row">
+            <p class="pc-price">₦ 2,100,000</p>
+            <button class="pc-btn">Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPREAD -->
+<section id="spread">
+  <div class="spread-filter"></div>
+  <div class="spread-inner">
+    <div class="spread-copy">
+      <span class="s-label">The Signature Piece</span>
+      <h2 class="s-h">The ring<br>that becomes<br>a <em>heirloom.</em></h2>
+      <p class="s-p" style="max-width:370px;margin-bottom:44px">Hand-crafted over sixty hours in our Lagos atelier. Each facet cut to amplify the stone's natural fire. Accompanied by full GIA documentation and a personal letter of provenance.</p>
+      <a href="#" class="btn-g">Shop the Solitaire — ₦ 6,400,000</a>
+    </div>
+    <div class="spread-aside">
+      <strong>D-Flawless</strong>
+      <span>3.2 carat · GIA Certified</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE ROW -->
+<section id="boutique">
+  <div class="boutique-head">
+    <div>
+      <span class="s-label">The Boutique</span>
+      <h2 class="s-h">More <em>Pieces</em></h2>
+    </div>
+    <a href="#" class="v-link">See All</a>
+  </div>
+  <div class="rs" id="rs">
+    <div class="rs-card"><img class="rs-img" id="r1" alt="Ring"/><p class="rs-sub">Éclat Series</p><p class="rs-name">Soleil Ring</p><p class="rs-price">₦ 4,200,000</p></div>
+    <div class="rs-card"><img class="rs-img" id="r2" alt="Cuff"/><p class="rs-sub">Nocturne</p><p class="rs-name">Minuit Cuff</p><p class="rs-price">₦ 1,750,000</p></div>
+    <div class="rs-card"><img class="rs-img" id="r3" alt="Ring"/><p class="rs-sub">Lumière</p><p class="rs-name">Ciel Profond Ring</p><p class="rs-price">₦ 3,100,000</p></div>
+    <div class="rs-card"><img class="rs-img" id="r4" alt="Earrings"/><p class="rs-sub">Jardin</p><p class="rs-name">Fleur d'Or Studs</p><p class="rs-price">₦ 620,000</p></div>
+    <div class="rs-card"><img class="rs-img" id="r5" alt="Bracelet"/><p class="rs-sub">Éclat</p><p class="rs-name">Rivière Bracelet</p><p class="rs-price">₦ 8,900,000</p></div>
+    <div class="rs-card"><img class="rs-img" id="r6" alt="Pendant"/><p class="rs-sub">Nocturne</p><p class="rs-name">Feu Sacré Pendant</p><p class="rs-price">₦ 1,980,000</p></div>
+  </div>
+</section>
+
+<!-- BESPOKE -->
+<section id="bespoke">
+  <div class="bsp-photo"><div class="bsp-overlay"></div></div>
+  <div class="bsp-copy">
+    <span class="s-label">Private Commission</span>
+    <h2 class="s-h">Your vision.<br>Our <em>mastery.</em></h2>
+    <p class="s-p" style="max-width:370px;margin-bottom:44px">Every bespoke commission is a collaboration between imagination and our atelier's expertise — from first sketch to final stone-setting, guided with absolute discretion.</p>
+    <div class="bsp-steps">
+      <div class="bsp-step"><span class="bsp-num">I</span><div class="bsp-t"><strong>Private Consultation</strong><p>One-on-one with our Head of Design — in-atelier or by private appointment.</p></div></div>
+      <div class="bsp-step"><span class="bsp-num">II</span><div class="bsp-t"><strong>Gemstone Curation</strong><p>We source certified stones from our global network of trusted suppliers.</p></div></div>
+      <div class="bsp-step"><span class="bsp-num">III</span><div class="bsp-t"><strong>Atelier Creation</strong><p>Hand-crafted in Lagos over 4–12 weeks, with personal progress updates throughout.</p></div></div>
+    </div>
+    <a href="#" class="btn-b">Begin a Commission</a>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section id="look">
+  <div class="look-head">
+    <div>
+      <span class="s-label">Visual Diary</span>
+      <h2 class="s-h">The <em>2025</em> Lookbook</h2>
+    </div>
+    <a href="#" class="v-link">Full Lookbook</a>
+  </div>
+  <div class="look-grid">
+    <div class="lg lg1"><img id="l1" alt="Lookbook"/><span class="lg-cap">Éclat</span></div>
+    <div class="lg lg2"><img id="l2" alt="Lookbook"/><span class="lg-cap">Nocturne</span></div>
+    <div class="lg lg3"><img id="l3" alt="Lookbook"/><span class="lg-cap">Lumière</span></div>
+    <div class="lg lg4"><img id="l4" alt="Lookbook"/></div>
+    <div class="lg lg5"><img id="l5" alt="Lookbook"/><span class="lg-cap">Jardin</span></div>
+    <div class="lg lg6"><img id="l6" alt="Lookbook"/></div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal">
+  <div class="j-head">
+    <span class="s-label">The Journal</span>
+    <h2 class="s-h">Art, stone<br>&amp; <em>provenance.</em></h2>
+  </div>
+  <div class="j-grid">
+    <div class="j-card"><img class="j-img" id="j1" alt=""/><p class="j-cat">Craftsmanship</p><h3 class="j-title">Inside the atelier: sixty hours to a flawless solitaire</h3><p class="j-txt">Master goldsmith Emeka Osei on the alchemy of creation — from raw ingot to the luminous Étoile Éternelle.</p><a href="#" class="j-read">Read Story</a></div>
+    <div class="j-card"><img class="j-img" id="j2" alt=""/><p class="j-cat">Gemology</p><h3 class="j-title">The Paraíba tourmaline: a stone that holds the ocean</h3><p class="j-txt">We travel to Brazil with our chief gemologist to understand what makes this stone unrepeatable.</p><a href="#" class="j-read">Read Story</a></div>
+    <div class="j-card"><img class="j-img" id="j3" alt=""/><p class="j-cat">Heritage</p><h3 class="j-title">Yoruba adornment and the language of fine jewellery</h3><p class="j-txt">How centuries of West African royal tradition continue to shape the Yonke Singerr aesthetic.</p><a href="#" class="j-read">Read Story</a></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="nl">
+  <div class="nl-in">
+    <span class="s-label" style="justify-content:center;display:flex">The Private Circle</span>
+    <h2 class="nl-h">First access,<br><em>always.</em></h2>
+    <p class="nl-p">Join for early collection reveals, exclusive bespoke invitations, and pre-sale privileges reserved for our most discerning clients.</p>
+    <div class="nl-f">
+      <input type="email" placeholder="Your email address"/>
+      <button id="nlbtn">Join</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <a href="#" class="ft-logo">Yonke Singerr</a>
+      <span class="ft-est">Haute Joaillerie · Est. 2001</span>
+      <p class="ft-p">Jewellery as inheritance. As identity. As art. Each piece is a singular act of devotion, crafted for those who understand that true luxury is measured not in carats, but in meaning.</p>
+      <div class="ft-soc">
+        <a href="#">Ig</a><a href="#">Tw</a><a href="#">Fb</a><a href="#">Pt</a>
+      </div>
+    </div>
+    <div class="ft-col"><h5>Collections</h5><ul><li><a href="#">Éclat Series</a></li><li><a href="#">Nocturne Series</a></li><li><a href="#">Lumière Series</a></li><li><a href="#">Jardin Series</a></li><li><a href="#">Bespoke</a></li><li><a href="#">Archive</a></li></ul></div>
+    <div class="ft-col"><h5>The Maison</h5><ul><li><a href="#">Our Story</a></li><li><a href="#">Craftsmanship</a></li><li><a href="#">Sustainability</a></li><li><a href="#">The Journal</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div class="ft-col"><h5>Client Services</h5><ul><li><a href="#">Book Consultation</a></li><li><a href="#">Care &amp; Repair</a></li><li><a href="#">Sizing Guide</a></li><li><a href="#">Delivery</a></li><li><a href="#">Packaging</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy">© 2025 Yonke Singerr. All rights reserved.</p>
+    <div class="ft-leg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+/* ── IMAGE LOADING with multiple fallbacks ── */
+/* Each image tries 3 CDN sources, then falls back to a beautiful CSS gradient */
+const imgs = {
+  /* HERO */
+  heroImg: {
+    type:'bg',
+    srcs:['https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg?auto=compress&cs=tinysrgb&w=1920',
+          'https://live.staticflickr.com/65535/51234567890_abc.jpg',
+          null]
+  },
+  /* PRODUCTS */
+  p1:{srcs:['https://images.pexels.com/photos/2697786/pexels-photo-2697786.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=900']},
+  p2:{srcs:['https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=900']},
+  p3:{srcs:['https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=900']},
+  p4:{srcs:['https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=900']},
+  p5:{srcs:['https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/2697786/pexels-photo-2697786.jpeg?auto=compress&cs=tinysrgb&w=900']},
+  /* ROW */
+  r1:{srcs:['https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=600',
+            'https://images.pexels.com/photos/2697786/pexels-photo-2697786.jpeg?auto=compress&cs=tinysrgb&w=600',null]},
+  r2:{srcs:['https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=600',
+            'https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=600',null]},
+  r3:{srcs:['https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=600',
+            'https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=600',null]},
+  r4:{srcs:['https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=600',
+            'https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=600',null]},
+  r5:{srcs:['https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=600',
+            'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=600',null]},
+  r6:{srcs:['https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=600',
+            'https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=600',null]},
+  /* LOOKBOOK */
+  l1:{srcs:['https://images.pexels.com/photos/2697786/pexels-photo-2697786.jpeg?auto=compress&cs=tinysrgb&w=900',
+            'https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=900',null]},
+  l2:{srcs:['https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=700',
+            'https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=700',null]},
+  l3:{srcs:['https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=700',
+            'https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=700',null]},
+  l4:{srcs:['https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=500',
+            'https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=500',null]},
+  l5:{srcs:['https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg?auto=compress&cs=tinysrgb&w=700',
+            'https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=700',null]},
+  l6:{srcs:['https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=700',
+            'https://images.pexels.com/photos/2697786/pexels-photo-2697786.jpeg?auto=compress&cs=tinysrgb&w=700',null]},
+  /* JOURNAL */
+  j1:{srcs:['https://images.pexels.com/photos/3266700/pexels-photo-3266700.jpeg?auto=compress&cs=tinysrgb&w=800',
+            'https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=800',null]},
+  j2:{srcs:['https://images.pexels.com/photos/1191531/pexels-photo-1191531.jpeg?auto=compress&cs=tinysrgb&w=700',
+            'https://images.pexels.com/photos/265906/pexels-photo-265906.jpeg?auto=compress&cs=tinysrgb&w=700',null]},
+  j3:{srcs:['https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg?auto=compress&cs=tinysrgb&w=700',
+            'https://images.pexels.com/photos/1458867/pexels-photo-1458867.jpeg?auto=compress&cs=tinysrgb&w=700',null]},
+};
+
+function tryLoad(el, srcs, idx=0){
+  if(!el||idx>=srcs.length||!srcs[idx]){return}
+  const src=srcs[idx];
+  if(el.tagName==='DIV'){
+    /* background-image */
+    const t=new Image();
+    t.onload=()=>{ el.style.backgroundImage=`url('${src}')` };
+    t.onerror=()=>tryLoad(el,srcs,idx+1);
+    t.src=src;
+  } else {
+    el.src=src;
+    el.onerror=()=>{ el.src=''; tryLoad(el,srcs,idx+1) };
+  }
+}
+
+Object.entries(imgs).forEach(([id,cfg])=>{
+  const el=document.getElementById(id);
+  if(el) tryLoad(el, cfg.srcs);
+});
+
+/* ── PRELOADER ── */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('PL').classList.add('out'),2100));
+
+/* ── CURSOR ── */
+const Cd=document.getElementById('Cd'), Cr=document.getElementById('Cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  Cd.style.left=mx+'px'; Cd.style.top=my+'px';
+});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;Cr.style.left=rx+'px';Cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('H'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('H'));
+});
+
+/* ── SCROLL NAV ── */
+const nav=document.getElementById('NAV');
+window.addEventListener('scroll',()=>nav.classList.toggle('dark',scrollY>80),{passive:true});
+
+/* ── WISHLIST ── */
+document.querySelectorAll('.pc-heart').forEach(b=>{
+  b.addEventListener('click',()=>{b.classList.toggle('on');b.textContent=b.classList.contains('on')?'♥':'♡'});
+});
+
+/* ── DRAG SCROLL ── */
+const rs=document.getElementById('rs');
+let dn=false,sx,sl;
+rs.addEventListener('mousedown',e=>{dn=true;sx=e.pageX-rs.offsetLeft;sl=rs.scrollLeft;rs.style.userSelect='none'});
+document.addEventListener('mouseup',()=>{dn=false;rs.style.userSelect=''});
+document.addEventListener('mousemove',e=>{if(!dn)return;rs.scrollLeft=sl-(e.pageX-rs.offsetLeft-sx)*1.2});
+
+/* ── NEWSLETTER ── */
+document.getElementById('nlbtn').addEventListener('click',()=>{
+  const i=document.querySelector('#nl input');
+  if(i.value.includes('@')){const b=document.getElementById('nlbtn');b.textContent='Welcome ✓';b.style.background='#3D405B';i.value=''}
+});
+
+/* ── SCROLL REVEAL ── */
+const io=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none'}})},{threshold:.08});
+document.querySelectorAll('.pc,.j-card,.rs-card,.bsp-step,.brand-q').forEach((el,i)=>{
+  el.style.cssText+=`opacity:0;transform:translateY(26px);transition:opacity .8s ${i*.07}s ease,transform .8s ${i*.07}s cubic-bezier(.4,0,.2,1)`;
+  io.observe(el);
+});
+</script>
+</body>
+</html>
